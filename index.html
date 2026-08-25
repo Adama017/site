@@ -651,7 +651,7 @@
             border-radius: var(--radius);
             padding: 50px 40px;
             box-shadow: var(--shadow);
-            max-width: 800px;
+            max-width: 900px;
             margin: 0 auto;
         }
 
@@ -739,6 +739,134 @@
             background: var(--primary-dark);
             transform: translateY(-3px);
             box-shadow: 0 14px 36px rgba(196, 69, 54, 0.4);
+        }
+
+        /* ============================================
+                   CALENDRIER DYNAMIQUE
+                   ============================================ */
+        .calendar-wrapper {
+            background: var(--bg-cream);
+            border-radius: 16px;
+            padding: 24px;
+            border: 2px solid #e8e1d9;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .calendar-header h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 12px;
+        }
+
+        .calendar-nav button {
+            background: var(--white);
+            border: 2px solid #e8e1d9;
+            border-radius: 10px;
+            padding: 8px 14px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .calendar-nav button:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+
+        .calendar-grid .day-name {
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            padding: 8px 0;
+        }
+
+        .calendar-grid .day {
+            text-align: center;
+            padding: 12px 4px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            font-size: 0.95rem;
+            border: 2px solid transparent;
+            background: var(--white);
+        }
+
+        .calendar-grid .day:hover:not(.disabled):not(.selected) {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        .calendar-grid .day.selected {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 4px 16px rgba(196, 69, 54, 0.3);
+        }
+
+        .calendar-grid .day.disabled {
+            color: #ccc;
+            cursor: not-allowed;
+            background: #f5f2ef;
+        }
+
+        .calendar-grid .day.today {
+            border-color: var(--gold);
+            position: relative;
+        }
+
+        .calendar-grid .day.today::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--gold);
+        }
+
+        .calendar-grid .day.available {
+            background: #e8f5e9;
+            border-color: var(--green-burkina);
+        }
+
+        .calendar-grid .day.available:hover {
+            background: var(--green-burkina);
+            color: #fff;
+        }
+
+        .selected-date-display {
+            text-align: center;
+            margin-top: 16px;
+            padding: 12px;
+            background: var(--white);
+            border-radius: 12px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .selected-date-display i {
+            margin-right: 8px;
         }
 
         /* ============================================
@@ -1189,6 +1317,11 @@
             .stat-item h3 {
                 font-size: 1.6rem;
             }
+
+            .calendar-grid .day {
+                padding: 8px 2px;
+                font-size: 0.8rem;
+            }
         }
 
         @media (max-width: 480px) {
@@ -1229,13 +1362,27 @@
                 max-width: none;
                 font-size: 0.9rem;
             }
+
+            .calendar-grid .day {
+                padding: 6px 2px;
+                font-size: 0.7rem;
+            }
+
+            .calendar-header h4 {
+                font-size: 0.95rem;
+            }
+
+            .calendar-nav button {
+                padding: 4px 10px;
+                font-size: 0.85rem;
+            }
         }
     </style>
 </head>
 <body>
 
     <!-- ===== WHATSAPP FLOTTANT ===== -->
-    <a href="https://wa.me/226XXXXXXXX?text=Bonjour%20Repass%27Pro%2C%20je%20souhaite%20commander%20votre%20service%20de%20repassage%20%C3%A0%20Banfora."
+    <a href="https://wa.me/22674731132?text=Bonjour%20Repass%27Pro%2C%20je%20souhaite%20commander%20votre%20service%20de%20repassage%20%C3%A0%20Banfora."
     class="whatsapp-float"
     target="_blank"
     aria-label="Commander sur WhatsApp">
@@ -1306,7 +1453,7 @@
                 <a href="#reserver" class="btn-primary">
                     <i class="fas fa-calendar-plus"></i> Réserver maintenant
                 </a>
-                <a href="https://wa.me/226XXXXXXXX?text=Bonjour%20Repass%27Pro%2C%20je%20souhaite%20commander%20votre%20service%20de%20repassage%20%C3%A0%20Banfora."
+                <a href="https://wa.me/22674731132?text=Bonjour%20Repass%27Pro%2C%20je%20souhaite%20commander%20votre%20service%20de%20repassage%20%C3%A0%20Banfora."
                 target="_blank"
                 class="btn-secondary">
                 <i class="fab fa-whatsapp" style="color:#25d366;"></i> WhatsApp
@@ -1431,11 +1578,11 @@
     </div>
 </section>
 
-<!-- ===== RÉSERVATION / FORMULAIRE ===== -->
+<!-- ===== RÉSERVATION / FORMULAIRE AVEC CALENDRIER ===== -->
 <section class="section" id="reserver">
     <div class="container">
         <h2 class="section-title">Réservez votre <span class="highlight">collecte</span></h2>
-        <p class="section-sub">Remplissez le formulaire, nous vous confirmons sous 2h.</p>
+        <p class="section-sub">Choisissez une date disponible dans le calendrier ci-dessous.</p>
 
         <div class="booking-form-wrapper">
             <form id="bookingForm">
@@ -1455,6 +1602,28 @@
                     <input type="text" id="adresse" class="form-control" placeholder="Ex: Secteur 4, Banfora, près du marché" required />
                 </div>
 
+                <!-- ===== CALENDRIER DYNAMIQUE ===== -->
+                <div class="form-group">
+                    <label>Choisissez votre date de collecte <span class="required">*</span></label>
+                    <div class="calendar-wrapper">
+                        <div class="calendar-header">
+                            <h4 id="calendarMonthYear">Janvier 2026</h4>
+                            <div class="calendar-nav">
+                                <button type="button" id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+                                <button type="button" id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                        <div class="calendar-grid" id="calendarGrid">
+                            <!-- Les jours seront générés par JavaScript -->
+                        </div>
+                        <div class="selected-date-display" id="selectedDateDisplay">
+                            <i class="fas fa-calendar-day"></i>
+                            Aucune date sélectionnée
+                        </div>
+                    </div>
+                    <input type="hidden" id="selectedDate" name="selectedDate" value="" />
+                </div>
+
                 <div class="form-row-3">
                     <div class="form-group">
                         <label for="service">Type de service <span class="required">*</span></label>
@@ -1471,13 +1640,6 @@
                         <input type="number" id="quantite" class="form-control" placeholder="Ex: 8" min="1" />
                     </div>
                     <div class="form-group">
-                        <label for="date">Date de collecte <span class="required">*</span></label>
-                        <input type="date" id="date" class="form-control" required />
-                    </div>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
                         <label for="heure">Créneau horaire préféré</label>
                         <select id="heure" class="form-control">
                             <option value="">Choisissez...</option>
@@ -1487,10 +1649,11 @@
                             <option value="16-18">16h - 18h</option>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <label for="instructions">Instructions particulières</label>
-                        <input type="text" id="instructions" class="form-control" placeholder="Ex: Repasser les chemises à la vapeur" />
-                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="instructions">Instructions particulières</label>
+                    <input type="text" id="instructions" class="form-control" placeholder="Ex: Repasser les chemises à la vapeur" />
                 </div>
 
                 <div class="form-group">
@@ -1631,7 +1794,7 @@
                 <a href="#reserver" class="btn-primary" style="background:var(--gold);box-shadow:0 8px 28px rgba(212,168,67,0.4);">
                     <i class="fas fa-calendar-plus"></i> Réserver maintenant
                 </a>
-                <a href="https://wa.me/226XXXXXXXX?text=Bonjour%20Repass%27Pro%2C%20je%20souhaite%20commander%20votre%20service%20de%20repassage%20%C3%A0%20Banfora."
+                <a href="https://wa.me/22674731132?text=Bonjour%20Repass%27Pro%2C%20je%20souhaite%20commander%20votre%20service%20de%20repassage%20%C3%A0%20Banfora."
                 target="_blank"
                 class="btn-secondary" style="background:transparent;border-color:rgba(255,255,255,0.3);color:#fff;">
                 <i class="fab fa-whatsapp"></i> Nous contacter
@@ -1670,8 +1833,8 @@
             </div>
             <div>
                 <h4>Contact</h4>
-                <a href="tel:+226XXXXXXXX"><i class="fas fa-phone" style="margin-right:8px;width:18px;"></i> +226 XX XX XX XX</a>
-                <a href="https://wa.me/226XXXXXXXX" target="_blank"><i class="fab fa-whatsapp" style="margin-right:8px;width:18px;"></i> WhatsApp</a>
+                <a href="tel:+22674731132"><i class="fas fa-phone" style="margin-right:8px;width:18px;"></i> +226 74 73 11 32</a>
+                <a href="https://wa.me/22674731132" target="_blank"><i class="fab fa-whatsapp" style="margin-right:8px;width:18px;"></i> WhatsApp</a>
                 <a href="mailto:contact@repasspro.bf"><i class="fas fa-envelope" style="margin-right:8px;width:18px;"></i> contact@repasspro.bf</a>
             </div>
             <div>
@@ -1702,7 +1865,142 @@
             JAVASCRIPT
             ============================================ -->
 <script>
-    // ===== MENU MOBILE =====
+    // ============================================
+    // CALENDRIER DYNAMIQUE
+    // ============================================
+    let currentMonth = new Date().getMonth();
+    let currentYear = new Date().getFullYear();
+    let selectedDate = null;
+
+    // Jours disponibles (simulés - vous pouvez les modifier)
+    // Les jours disponibles sont les jours ouvrés (lundi-vendredi) à partir de J+2
+    function getAvailableDays(year, month) {
+        const available = [];
+        const today = new Date();
+        const firstDay = new Date(year, month, 1);
+        const lastDay = new Date(year, month + 1, 0);
+
+        for (let d = 1; d <= lastDay.getDate(); d++) {
+            const date = new Date(year, month, d);
+            const dayOfWeek = date.getDay();
+            // Disponible si ce n'est pas un dimanche (0) et que la date est >= J+2
+            const minDate = new Date(today);
+            minDate.setDate(today.getDate() + 2);
+            if (dayOfWeek !== 0 && date >= minDate) {
+                available.push(d);
+            }
+        }
+        return available;
+    }
+
+    function renderCalendar() {
+        const grid = document.getElementById('calendarGrid');
+        const monthYear = document.getElementById('calendarMonthYear');
+        const selectedDisplay = document.getElementById('selectedDateDisplay');
+
+        const monthNames = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
+            'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'
+        ];
+
+        monthYear.textContent = `${monthNames[currentMonth]} ${currentYear}`;
+
+        const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+        const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+        const today = new Date();
+        const availableDays = getAvailableDays(currentYear, currentMonth);
+
+        let html = '';
+
+        // Jours de la semaine
+        const dayNames = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+        const dayNamesFr = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+        for (let i = 0; i < 7; i++) {
+            html += `<div class="day-name">${dayNamesFr[i]}</div>`;
+        }
+
+        // Ajustement: premier jour de la semaine = lundi (1) mais getDay() donne dimanche=0
+        let startOffset = (firstDay === 0) ? 6 : firstDay - 1;
+
+        // Cases vides avant le premier jour
+        for (let i = 0; i < startOffset; i++) {
+            html += `<div class="day" style="background:transparent;cursor:default;"></div>`;
+        }
+
+        // Jours du mois
+        for (let d = 1; d <= daysInMonth; d++) {
+            const dateObj = new Date(currentYear, currentMonth, d);
+            const isToday = dateObj.toDateString() === today.toDateString();
+            const isAvailable = availableDays.includes(d);
+            const isSelected = selectedDate === `${currentYear}-${String(currentMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+            const isPast = dateObj < new Date(today.setHours(0, 0, 0, 0));
+
+            let classes = 'day';
+
+            if (isToday && isAvailable) classes += ' today';
+            if (isAvailable && !isPast) classes += ' available';
+            if (!isAvailable || isPast) classes += ' disabled';
+            if (isSelected) classes += ' selected';
+
+            const dateStr = `${currentYear}-${String(currentMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+
+            html += `<div class="${classes}" data-date="${dateStr}" data-day="${d}">${d}</div>`;
+        }
+
+        grid.innerHTML = html;
+
+        // Mettre à jour l'affichage de la date sélectionnée
+        if (selectedDate) {
+            const [y, m, d] = selectedDate.split('-').map(Number);
+            const dateObj = new Date(y, m - 1, d);
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            selectedDisplay.innerHTML = `<i class="fas fa-calendar-check"></i> Date sélectionnée : ${dateObj.toLocaleDateString('fr-FR', options)}`;
+            document.getElementById('selectedDate').value = selectedDate;
+        } else {
+            selectedDisplay.innerHTML = `<i class="fas fa-calendar-day"></i> Aucune date sélectionnée`;
+        }
+
+        // Ajouter les événements de clic sur les jours
+        document.querySelectorAll('.day.available:not(.disabled)').forEach(el => {
+            el.addEventListener('click', function() {
+                const dateStr = this.dataset.date;
+                if (dateStr) {
+                    // Désélectionner précédent
+                    document.querySelectorAll('.day.selected').forEach(d => d.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedDate = dateStr;
+                    renderCalendar(); // Re-render pour mettre à jour l'affichage
+                }
+            });
+        });
+    }
+
+    // Navigation du calendrier
+    document.getElementById('prevMonth').addEventListener('click', () => {
+        if (currentMonth === 0) {
+            currentMonth = 11;
+            currentYear--;
+        } else {
+            currentMonth--;
+        }
+        renderCalendar();
+    });
+
+    document.getElementById('nextMonth').addEventListener('click', () => {
+        if (currentMonth === 11) {
+            currentMonth = 0;
+            currentYear++;
+        } else {
+            currentMonth++;
+        }
+        renderCalendar();
+    });
+
+    // Initialiser le calendrier
+    renderCalendar();
+
+    // ============================================
+    // MENU MOBILE
+    // ============================================
     const menuToggle = document.getElementById('menuToggle');
     const mainNav = document.getElementById('mainNav');
 
@@ -1716,7 +2014,6 @@
         }
     });
 
-    // Fermer le menu au clic sur un lien
     document.querySelectorAll('#mainNav a').forEach(link => {
         link.addEventListener('click', () => {
             mainNav.classList.remove('open');
@@ -1724,7 +2021,9 @@
         });
     });
 
-    // ===== HEADER SCROLL EFFECT =====
+    // ============================================
+    // HEADER SCROLL EFFECT
+    // ============================================
     const header = document.getElementById('header');
     window.addEventListener('scroll', () => {
         if (window.scrollY > 50) {
@@ -1734,39 +2033,26 @@
         }
     });
 
-    // ===== DATE PAR DÉFAUT (J+2) =====
-    const dateInput = document.getElementById('date');
-    if (dateInput) {
-        const today = new Date();
-        const future = new Date(today);
-        future.setDate(today.getDate() + 2);
-        const year = future.getFullYear();
-        const month = String(future.getMonth() + 1).padStart(2, '0');
-        const day = String(future.getDate()).padStart(2, '0');
-        dateInput.value = `${year}-${month}-${day}`;
-        dateInput.min = `${year}-${month}-${day}`;
-    }
-
-    // ===== FORMULAIRE =====
+    // ============================================
+    // FORMULAIRE
+    // ============================================
     const form = document.getElementById('bookingForm');
     const toast = document.getElementById('toast');
 
     form.addEventListener('submit', (e) => {
         e.preventDefault();
 
-        // Validation simple
         const nom = document.getElementById('nom').value.trim();
         const telephone = document.getElementById('telephone').value.trim();
         const adresse = document.getElementById('adresse').value.trim();
         const service = document.getElementById('service').value;
-        const date = document.getElementById('date').value;
+        const date = document.getElementById('selectedDate').value;
 
         if (!nom || !telephone || !adresse || !service || !date) {
-            alert('Veuillez remplir tous les champs obligatoires (*).');
+            alert('Veuillez remplir tous les champs obligatoires (*) et sélectionner une date.');
             return;
         }
 
-        // Construire le message WhatsApp
         const serviceLabels = {
             'bac8kg': 'Bac 8 kg - 6 500 FCFA',
             '10chemises': '10 chemises - 4 000 FCFA',
@@ -1778,6 +2064,11 @@
         const heure = document.getElementById('heure').value || 'Non précisé';
         const instructions = document.getElementById('instructions').value || 'Aucune';
 
+        // Formater la date
+        const [y, m, d] = date.split('-').map(Number);
+        const dateObj = new Date(y, m - 1, d);
+        const dateFormatted = dateObj.toLocaleDateString('fr-FR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
         const message =
             `Bonjour Repass'Pro, je souhaite réserver une collecte :%0A%0A` +
             `👤 Nom : ${nom}%0A` +
@@ -1785,32 +2076,29 @@
             `📍 Adresse : ${adresse}%0A` +
             `📦 Service : ${serviceLabels[service] || service}%0A` +
             `📊 Quantité : ${quantite}%0A` +
-            `📅 Date : ${date}%0A` +
+            `📅 Date : ${dateFormatted}%0A` +
             `🕐 Créneau : ${heure}%0A` +
             `📝 Instructions : ${instructions}%0A%0A` +
             `Merci de me confirmer la disponibilité.`;
 
-        const whatsappUrl =
-            `https://wa.me/226XXXXXXXX?text=${message}`;
+        const whatsappUrl = `https://wa.me/22674731132?text=${message}`;
 
-        // Ouvrir WhatsApp
         window.open(whatsappUrl, '_blank');
 
-        // Afficher la notification de succès
         toast.classList.add('show');
         setTimeout(() => {
             toast.classList.remove('show');
         }, 5000);
 
-        // Réinitialiser le formulaire
         form.reset();
-        // Remettre la date par défaut
-        const future2 = new Date();
-        future2.setDate(future2.getDate() + 2);
-        dateInput.value = future2.toISOString().split('T')[0];
+        selectedDate = null;
+        document.getElementById('selectedDate').value = '';
+        renderCalendar();
     });
 
-    // ===== Mise à jour du prix selon le service (démo) =====
+    // ============================================
+    // MISE À JOUR DU PLACEHOLDER QUANTITÉ
+    // ============================================
     document.getElementById('service').addEventListener('change', function() {
         const quantiteField = document.getElementById('quantite');
         const prices = {
@@ -1827,7 +2115,9 @@
         }
     });
 
-    // ===== SCROLL SMOOTH POUR TOUS LES LIENS ANCRES =====
+    // ============================================
+    // SCROLL SMOOTH
+    // ============================================
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
             const href = this.getAttribute('href');
@@ -1845,8 +2135,8 @@
         });
     });
 
-    console.log('🚀 Repass\'Pro Banfora — Site professionnel chargé avec succès !');
-    console.log('📞 N\'oubliez pas de remplacer 226XXXXXXXX par votre vrai numéro.');
+    console.log('🚀 Repass\'Pro Banfora — Site avec calendrier dynamique chargé !');
+    console.log('📞 WhatsApp: 22674731132');
 </script>
 
 </body>
